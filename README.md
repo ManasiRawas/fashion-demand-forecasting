@@ -8,9 +8,14 @@ Three data science products for a fashion retailer, built on the marts of the co
 
 Everything is served in a **Streamlit** app, tracked in **MLflow**, and explained with **SHAP**.
 
+**In the live app anyone can:**
+- **Plan next week:** pick a product, set price, promotion, sale and Black Friday, and get a forecast plus a suggested order quantity.
+- **Find your style:** pick a few items you like and get 12 recommendations, each with the reason it was picked.
+- Explore next-week picks for existing customers, forecast accuracy and customer segments.
+
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![LightGBM](https://img.shields.io/badge/LightGBM-9ACD32) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white) ![SHAP](https://img.shields.io/badge/SHAP-FF0D57) ![MLflow](https://img.shields.io/badge/MLflow-0194E2?logo=mlflow&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) ![Snowflake](https://img.shields.io/badge/Snowflake-29B5E8?logo=snowflake&logoColor=white)
 
-**🔗 Live project page:** https://fashion-demand-forecasting.vercel.app
+**▶ Live app:** https://fashion-demand-studio.streamlit.app · **🔗 Project page:** https://fashion-demand-forecasting.vercel.app
 
 ![app](docs/app_forecast_tab.png)
 

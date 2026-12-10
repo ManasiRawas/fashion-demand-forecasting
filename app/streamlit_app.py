@@ -54,7 +54,9 @@ def planner() -> NextWeekPlanner:
 def recommender():
     tx = load("transactions")
     tx["purchase_date"] = pd.to_datetime(tx["purchase_date"])
-    return Recommender().fit(tx, tx["purchase_date"].max() + pd.Timedelta(days=1)), tx
+    rec = Recommender().fit(tx, tx["purchase_date"].max() + pd.Timedelta(days=1))
+    rec.article_attrs = articles()[["index_name", "colour"]]
+    return rec, tx
 
 
 @st.cache_data(show_spinner=False)
@@ -91,11 +93,11 @@ with tabs[0]:
         order = P.order_quantity(f, base["stock"], weeks_cover=cover)
         m1, m2, m3, m4 = st.columns(4)
         delta = f - f_base
-        m1.metric(f"Forecast, w/c {P.next_week:%d %b}", f"{f:,.0f} units",
+        m1.metric(f"Forecast w/c {P.next_week:%d %b} (units)", f"{f:,.0f}",
                   f"{delta:+,.0f} vs current plan" if abs(delta) >= 0.5 else None)
-        m2.metric("Last 4 weeks (avg)", f"{base['last_4w_avg']:,.0f} units")
-        m3.metric("Stock on hand", f"{base['stock']:,.0f} units")
-        m4.metric("Suggested order", f"{order:,} units", help=f"{cover} weeks of forecast + 20% safety stock − stock on hand")
+        m2.metric("Last 4 weeks avg (units)", f"{base['last_4w_avg']:,.0f}")
+        m3.metric("Stock on hand (units)", f"{base['stock']:,.0f}")
+        m4.metric("Suggested order (units)", f"{order:,}", help=f"{cover} weeks of forecast + 20% safety stock − stock on hand")
         h = P.history_for(art).set_index("week_start").rename(columns={"units_sold": "Actual units"})
         chart = h.copy()
         chart["Forecast"] = float("nan")

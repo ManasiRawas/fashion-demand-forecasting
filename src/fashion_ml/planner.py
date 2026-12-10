@@ -73,6 +73,11 @@ def style_recommendations(rec, liked: list, k: int = 12) -> pd.DataFrame:
     Recommender's item-item similarity, with popularity in the liked items' product
     groups as a fallback. Returns article_id, score and the liked item that explains it.
     """
+    meta = rec.tx.drop_duplicates("article_id").set_index("article_id")["product_group_name"]
+    liked_groups = set(meta.reindex(liked).dropna())
+    attrs = getattr(rec, "article_attrs", None)
+    liked_sections = set(attrs.reindex(liked)["index_name"].dropna()) if attrs is not None else set()
+    liked_colours = set(attrs.reindex(liked)["colour"].dropna()) if attrs is not None else set()
     scores, because = {}, {}
     for a in liked:
         if a not in rec.item_idx:
@@ -86,8 +91,31 @@ def style_recommendations(rec, liked: list, k: int = 12) -> pd.DataFrame:
             if s > scores.get(cand, 0):
                 because[cand] = a
             scores[cand] = scores.get(cand, 0) + float(s)
+    # co-purchase similarity is blurred by heavy shoppers who buy everything, so
+    # boost candidates that share the visitor's taste: same product group, section, colour
+    for cand in scores:
+        boost = 1.0
+        if meta.get(cand) in liked_groups:
+            boost += 1.0
+        if attrs is not None and cand in attrs.index:
+            boost += 0.5 * (attrs.at[cand, "index_name"] in liked_sections)
+            boost += 0.25 * (attrs.at[cand, "colour"] in liked_colours)
+        scores[cand] *= boost
     ranked = sorted(scores.items(), key=lambda kv: -kv[1])[:k]
     out = [(a, s, because[a]) for a, s in ranked]
+    # guarantee at least a third of the edit comes from the visitor's chosen categories
+    in_taste = [o for o in out if meta.get(o[0]) in liked_groups]
+    need = max(k // 3 - len(in_taste), 0)
+    if need:
+        extra = []
+        for g in liked_groups:
+            extra += [a for a in rec.popular_by_group.get(g, []) if a not in liked and a not in {o[0] for o in out}]
+        if len(extra) < need:  # out-of-season category: fall back to its all-time bestsellers
+            for g in liked_groups:
+                best = rec.tx.loc[rec.tx["product_group_name"] == g, "article_id"].value_counts().index
+                extra += [a for a in best if a not in liked and a not in extra and a not in {o[0] for o in out}][:k]
+        keep = in_taste + [o for o in out if o not in in_taste][: k - len(in_taste) - min(need, len(extra))]
+        out = keep + [(a, 0.0, None) for a in extra[:need]]
     if len(out) < k:  # top up with bestsellers from the same product groups
         groups = rec.tx.loc[rec.tx["article_id"].isin(liked), "product_group_name"].unique()
         for g in groups:
