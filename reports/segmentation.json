@@ -1,0 +1,61 @@
+{
+  "k": 4,
+  "silhouette": {
+    "3": 0.294,
+    "4": 0.316,
+    "5": 0.312,
+    "6": 0.283,
+    "7": 0.277,
+    "8": 0.269
+  },
+  "profiles": [
+    {
+      "cluster": 0,
+      "recency_days": 10.0,
+      "frequency": 21.0,
+      "monetary": 529.43,
+      "avg_basket_value": 32.068,
+      "return_rate": 0.167,
+      "tenure_days": 693.0,
+      "customers": 5358,
+      "share_of_revenue": 0.876,
+      "segment": "VIP regulars"
+    },
+    {
+      "cluster": 1,
+      "recency_days": 91.0,
+      "frequency": 4.0,
+      "monetary": 119.92,
+      "avg_basket_value": 28.708,
+      "return_rate": 0.0,
+      "tenure_days": 471.0,
+      "customers": 6178,
+      "share_of_revenue": 0.086,
+      "segment": "Steady mid-value"
+    },
+    {
+      "cluster": 2,
+      "recency_days": 89.0,
+      "frequency": 4.0,
+      "monetary": 72.5,
+      "avg_basket_value": 31.254,
+      "return_rate": 0.333,
+      "tenure_days": 455.0,
+      "customers": 3460,
+      "share_of_revenue": 0.031,
+      "segment": "Serial returners"
+    },
+    {
+      "cluster": 3,
+      "recency_days": 356.0,
+      "frequency": 1.0,
+      "monetary": 24.27,
+      "avg_basket_value": 22.95,
+      "return_rate": 0.0,
+      "tenure_days": 0.0,
+      "customers": 2409,
+      "share_of_revenue": 0.008,
+      "segment": "Lapsed one-timers"
+    }
+  ]
+}

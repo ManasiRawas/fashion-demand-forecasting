@@ -1,0 +1,9 @@
+mlruns/
+mlflow.db
+models/
+__pycache__/
+.pytest_cache/
+.venv/
+
+# keep the Vercel site, ignore local build output
+.vercel

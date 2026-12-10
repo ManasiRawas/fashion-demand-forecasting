@@ -1,0 +1,29 @@
+{
+  "lightgbm": {
+    "wape_article_week": 0.3646,
+    "mae_article_week": 1.1949,
+    "bias": -0.0482,
+    "wape_group_week": 0.089
+  },
+  "seasonal_naive_lag52": {
+    "wape_article_week": 0.8194,
+    "mae_article_week": 2.6852,
+    "bias": 0.4855,
+    "wape_group_week": 0.4855
+  },
+  "moving_average_4w": {
+    "wape_article_week": 0.4405,
+    "mae_article_week": 1.4437,
+    "bias": -0.0437,
+    "wape_group_week": 0.165
+  },
+  "improvement_vs_best_baseline_pct": 17.2,
+  "holdout": {
+    "weeks": 13,
+    "from": "2025-09-29",
+    "to": "2025-12-22",
+    "rows": 18920,
+    "train_rows": 76550,
+    "best_iteration": 351
+  }
+}

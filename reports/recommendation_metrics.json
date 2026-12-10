@@ -1,0 +1,41 @@
+{
+  "map@12_popularity": 0.05813,
+  "map@12_repurchase": 0.05618,
+  "map@12_item_cf": 0.03695,
+  "map@12_hybrid": 0.06798,
+  "hybrid_lift_vs_popularity": 1.17,
+  "folds": [
+    {
+      "as_of": "2025-12-04",
+      "customers": 2472,
+      "popularity": 0.05766,
+      "repurchase": 0.05057,
+      "item_cf": 0.03806,
+      "hybrid": 0.06446
+    },
+    {
+      "as_of": "2025-12-11",
+      "customers": 2523,
+      "popularity": 0.05611,
+      "repurchase": 0.0531,
+      "item_cf": 0.0341,
+      "hybrid": 0.06692
+    },
+    {
+      "as_of": "2025-12-18",
+      "customers": 2365,
+      "popularity": 0.05943,
+      "repurchase": 0.0614,
+      "item_cf": 0.03699,
+      "hybrid": 0.07004
+    },
+    {
+      "as_of": "2025-12-25",
+      "customers": 2585,
+      "popularity": 0.05932,
+      "repurchase": 0.05965,
+      "item_cf": 0.03865,
+      "hybrid": 0.0705
+    }
+  ]
+}
